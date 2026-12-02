@@ -744,7 +744,7 @@
 
 .home-container .student-card {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 10rem minmax(0, 1fr);
   gap: 0.5rem 1.5rem;
   height: auto;
   padding: 1rem 0;
@@ -772,7 +772,7 @@
 
 .home-container .featured-content {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 10rem minmax(0, 1fr);
   gap: 0.5rem 1.5rem;
 }
 
@@ -839,7 +839,7 @@
 /* Featured talk uses the same quiet label-and-content layout as the homepage. */
 .featured-talk {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr);
+  grid-template-columns: 10rem minmax(0, 1fr);
   gap: 1rem 1.5rem;
   padding: 1rem 0 0.5rem;
 }
@@ -878,3 +878,6 @@
 }
 .featured-talk-speaker { margin-top: 0; }
 .featured-talk-body { max-width: none; }
+
+/* Labels beside details are a step below full-width entry titles, and break only between words. */
+.home-container .featured-content .featured-project-title { font-size: 1.1rem; overflow-wrap: normal; hyphens: auto; }
