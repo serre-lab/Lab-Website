@@ -1,6 +1,17 @@
 /* Typekit loaded async via <link rel="preload"> in index.html */
 @import "./styles/typography.css";
 
+/*
+ * Root type size. Futura PT has a small x-height (0.41 of its size), so at the
+ * browser default of 16px it reads smaller than other academic sites. 125% sets
+ * 1rem to 20px, which matches the median x-height of comparable lab, university
+ * and research sites (audit, December 1, 2026). A percentage keeps the user's own
+ * browser text-size setting in effect. All rem sizes scale with it.
+ */
+html {
+    font-size: 125%;
+}
+
 :root {
     font-family: futura-pt, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     line-height: 1.5;

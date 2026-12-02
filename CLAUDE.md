@@ -8,7 +8,7 @@ Reference: https://digital-accessibility.brown.edu/
 
 ## Visual style (Thomas, October 10, 2026)
 
-Use the existing site style for every change. Reuse `src/styles/typography.css` and established component sizes: body text 1rem, secondary text 0.95rem, section headings 1.75rem. Native lists and status text must use an explicit shared text class rather than inheriting the oversized body default. Keep the original homepage banner.
+Use the existing site style for every change. Reuse `src/styles/typography.css` and established component sizes: body text 1rem, secondary text 0.95rem, section headings 1.75rem. The root size is 125%, so 1rem is 20px: Futura PT has small letters, and 20px matches the apparent text size of comparable academic sites (audit, December 1, 2026). Keep sizes in rem so they follow the root. Native lists and status text must use an explicit shared text class rather than inheriting the oversized body default. Keep the original homepage banner.
 
 Reduce unnecessary boxes: prefer headings, whitespace, and subtle dividers for prose, resource entries, and publication lists. Retain cards where grouping helps, such as people profiles and the featured keynote. Avoid decorative shadows, gradient stripes, and hover lifts on ordinary content. Check the actual desktop and mobile appearance; passing accessibility tests alone does not establish visual consistency.
 
