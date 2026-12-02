@@ -879,5 +879,5 @@
 .featured-talk-speaker { margin-top: 0; }
 .featured-talk-body { max-width: none; }
 
-/* Labels beside details are a step below full-width entry titles, and break only between words. */
-.home-container .featured-content .featured-project-title { font-size: 1.1rem; overflow-wrap: normal; hyphens: auto; }
+/* Labels beside details are a step below full-width entry titles, and hyphenate long words. */
+.home-container .featured-content .featured-project-title { font-size: 1.1rem; hyphens: auto; }
