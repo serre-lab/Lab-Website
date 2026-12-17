@@ -45,18 +45,20 @@
   ],
   "In press": [
     {
-      "title": "Where binding begins: Atomic feature maps in vision-language models",
-      "authors": "S. Chen, A. Paraselli & T. Serre",
-      "journal": "International Conference on Learning Representations",
-      "url": "https://openreview.net/forum?id=6W54LGr4yM",
-      "pdfPath": ""
-    },
-    {
       "title": "GASPnet: Global agreement to synchronize phases",
       "authors": "A. Alamia, S. Muzellec, T. Serre & R. VanRullen",
       "journal": "Neural Computation",
       "url": "https://arxiv.org/abs/2507.16674",
       "pdfPath": "/papers/gaspnet-global-agreement-synchronize-phases-2025.pdf"
+    }
+  ],
+  "2027": [
+    {
+      "title": "Where binding begins: Atomic feature maps in vision-language models",
+      "authors": "S. Chen, A. Paraselli & T. Serre",
+      "journal": "International Conference on Learning Representations",
+      "url": "https://openreview.net/forum?id=6W54LGr4yM",
+      "pdfPath": ""
     }
   ],
   "2026": [

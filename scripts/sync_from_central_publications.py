@@ -27,6 +27,14 @@ def find_publication_by_title(publications_list, target_title):
     return None
 
 
+def publication_key(pub):
+    """Match a publication across files. Title alone is not unique."""
+    title = normalize_title(pub.get('title', ''))
+    url = (pub.get('url') or '').strip().rstrip('/').lower()
+    authors = (pub.get('authors') or '').strip().lower()
+    return (title, url, authors)
+
+
 def load_existing_pdf_paths():
     """Load existing PDF paths from lab website file to preserve them"""
     lab_file = Path(__file__).parent.parent / 'src' / 'data' / 'publications_by_year.json'
@@ -37,117 +45,98 @@ def load_existing_pdf_paths():
         with open(lab_file, 'r', encoding='utf-8') as f:
             lab_data = json.load(f)
         
-        # Extract PDF paths by title
         for year, publications in lab_data.items():
             for pub in publications:
-                title = pub.get('title', '')
                 pdf_path = pub.get('pdfPath')
-                if title and pdf_path:
-                    pdf_paths[normalize_title(title)] = pdf_path
+                if pdf_path:
+                    pdf_paths[publication_key(pub)] = pdf_path
     
     return pdf_paths
 
 
-def convert_to_lab_website_format(central_data, existing_pdf_paths):
+def lab_publication(pub, existing_pdf_paths):
+    """Build one lab-website publication record, preserving a known PDF path."""
+    title = pub.get('title', '')
+    lab_pub = {
+        "title": title,
+        "authors": pub.get('authors', ''),
+        "journal": pub.get('journal', ''),
+        "url": pub.get('url', ''),
+        "pdfPath": pub.get('pdfPath') or pub.get('pdf_path') or existing_pdf_paths.get(publication_key(pub), '')
+    }
+    return lab_pub
+
+
+def load_website_sections():
+    """Map publications to website_section from the source of truth."""
+    central_file = Path("/Users/tserre/Work/personal/cv/data/publications_central.json")
+    if not central_file.exists():
+        return {}
+    with open(central_file, encoding='utf-8') as f:
+        central = json.load(f)
+    return {
+        publication_key(pub): str(pub.get('website_section') or '').strip()
+        for pub in central.get('publications', [])
+    }
+
+
+def website_year(pub):
+    """Return a year bucket when the record asks to be listed under that year."""
+    section = str(pub.get('website_section') or '').strip()
+    if section.isdigit():
+        return section
+    year = str(pub.get('year') or '').strip()
+    return year if year.isdigit() else ''
+
+
+def convert_to_lab_website_format(central_data, existing_pdf_paths, website_sections=None):
     """Convert central publications_structured.json to lab website format"""
-    
-    # Initialize lab website structure with all years
-    lab_data = {}
-    
-    # Add all years from 2000 to 2030
-    for year in range(2000, 2031):
-        lab_data[str(year)] = []
-    
-    # Add special sections
-    lab_data["Work in progress"] = []
-    lab_data["In press"] = []
-    
-    # Process under_review -> "Work in progress"
+
+    website_sections = website_sections or {}
+
+    # Keep the committed section order: special sections, then years newest first.
+    lab_data = {
+        "Work in progress": [],
+        "In press": [],
+    }
+
+    def place(pub, default_section):
+        lab_pub = lab_publication(pub, existing_pdf_paths)
+        section_override = website_sections.get(publication_key(pub), '')
+        section = section_override if section_override.isdigit() else default_section
+        if section not in lab_data:
+            lab_data[section] = []
+        lab_data[section].append(lab_pub)
+
     for pub in central_data.get('under_review', []):
-        title = pub.get('title', '')
-        lab_pub = {
-            "title": title,
-            "authors": pub.get('authors', ''),
-            "journal": pub.get('journal', ''),
-            "url": pub.get('url', '')
-        }
-        
-        # PDF path: central file takes precedence, then existing lab file
-        normalized_title = normalize_title(title)
-        pdf_path = pub.get('pdfPath') or pub.get('pdf_path') or existing_pdf_paths.get(normalized_title)
-        if pdf_path:
-            lab_pub["pdfPath"] = pdf_path
-        
-        lab_data["Work in progress"].append(lab_pub)
-    
-    # Process in_press -> "In press"
+        place(pub, "Work in progress")
+
     for pub in central_data.get('in_press', []):
-        title = pub.get('title', '')
-        lab_pub = {
-            "title": title,
-            "authors": pub.get('authors', ''),
-            "journal": pub.get('journal', ''),
-            "url": pub.get('url', '')
-        }
-        
-        # PDF path: central file takes precedence, then existing lab file
-        normalized_title = normalize_title(title)
-        pdf_path = pub.get('pdfPath') or pub.get('pdf_path') or existing_pdf_paths.get(normalized_title)
-        if pdf_path:
-            lab_pub["pdfPath"] = pdf_path
-        
-        lab_data["In press"].append(lab_pub)
-    
-    # Process peer_reviewed -> years
+        place(pub, "In press")
+
     for pub in central_data.get('peer_reviewed', []):
-        year = pub.get('year', '')
-        if not year or year not in lab_data:
-            # If year is missing or out of range, skip
-            continue
-        
-        title = pub.get('title', '')
-        lab_pub = {
-            "title": title,
-            "authors": pub.get('authors', ''),
-            "journal": pub.get('journal', ''),
-            "url": pub.get('url', '')
-        }
-        
-        # PDF path: central file takes precedence, then existing lab file
-        normalized_title = normalize_title(title)
-        pdf_path = pub.get('pdfPath') or pub.get('pdf_path') or existing_pdf_paths.get(normalized_title)
-        if pdf_path:
-            lab_pub["pdfPath"] = pdf_path
-        
-        lab_data[year].append(lab_pub)
-    
-    # Process unpublished_preprints -> years
+        year = website_year(pub)
+        if year:
+            place(pub, year)
+
     for pub in central_data.get('unpublished_preprints', []):
-        year = pub.get('year', '')
-        if not year or year not in lab_data:
-            # If year is missing or out of range, skip
-            continue
-        
-        title = pub.get('title', '')
-        lab_pub = {
-            "title": title,
-            "authors": pub.get('authors', ''),
-            "journal": pub.get('journal', ''),
-            "url": pub.get('url', '')
-        }
-        
-        # PDF path: central file takes precedence, then existing lab file
-        normalized_title = normalize_title(title)
-        pdf_path = pub.get('pdfPath') or pub.get('pdf_path') or existing_pdf_paths.get(normalized_title)
-        if pdf_path:
-            lab_pub["pdfPath"] = pdf_path
-        
-        lab_data[year].append(lab_pub)
-    
-    # Remove empty years to keep the file clean
-    lab_data = {k: v for k, v in lab_data.items() if v}
-    
-    return lab_data
+        year = website_year(pub)
+        if year:
+            place(pub, year)
+
+    years = sorted((key for key in lab_data if str(key).isdigit()), reverse=True)
+    ordered = {
+        "Work in progress": lab_data["Work in progress"],
+        "In press": lab_data["In press"],
+    }
+    for year in years:
+        if lab_data[year]:
+            ordered[year] = lab_data[year]
+    if not ordered["Work in progress"]:
+        ordered.pop("Work in progress")
+    if not ordered["In press"]:
+        ordered.pop("In press")
+    return ordered
 
 
 def main():
@@ -173,7 +162,7 @@ def main():
     print(f"✓ Loaded {len(existing_pdf_paths)} existing PDF paths to preserve")
     
     # Convert to lab website format
-    lab_data = convert_to_lab_website_format(central_data, existing_pdf_paths)
+    lab_data = convert_to_lab_website_format(central_data, existing_pdf_paths, load_website_sections())
     
     # Write to lab website file
     lab_file = Path(__file__).parent.parent / 'src' / 'data' / 'publications_by_year.json'
