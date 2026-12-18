@@ -92,3 +92,7 @@ The app uses hash routing (`createHashRouter` in `src/App.tsx`). In-app pages li
 - PDF downloads are opt-in with `--fetch-pdfs`; inspect file contents and accessibility before publishing. Metadata synchronization alone must not add unreviewed PDFs.
 - **Links:** a usable `url` on the publication record is the public link. `src/data/officialPublicationUrls.js` is only a fallback when that URL is missing, blank, a PDF, or a `/papers/` path.
 - **Home highlights:** `src/pages/Home/Home.tsx` cards are manual; update journal/year labels when featuring a paper.
+
+## Video previews (Thomas, December 18, 2026)
+
+The site links to talks and embeds no players. If a talk video or YouTube preview is embedded again, keep it compact (at most 24rem wide, matching the personal site) and keep its aspect ratio (`aspect-ratio: 16 / 9` with `height: auto`), never a fixed height.
