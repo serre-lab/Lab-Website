@@ -1,5 +1,12 @@
 [
   {
+    "title": "Carney summer workshop sparks conversations about making AI more trustworthy",
+    "link": "https://carney.brown.edu/news/2026-11-10/carney-summer-ai-workshop",
+    "blurb": "Sixuan Chen, Peisen Zhou and Alekh Ashok organized a weeklong Carney–ARIA workshop on evaluating AI. Graduate students from across the ARIA network tested whether language models correct users' false beliefs and how vision-language models respond to visual illusions.",
+    "image": "https://carney.brown.edu/sites/default/files/2026-10/Carney%20Summer%20AI_0.jpeg",
+    "displayTitle": "A summer workshop on trustworthy AI"
+  },
+  {
     "title": "Do AI language models 'understand' the real world? On a basic level, they do, a new study finds",
     "link": "https://www.brown.edu/news/2026-04-22/artificial-intelligence-understanding-real-world",
     "blurb": "Michael Lepori and colleagues probe how language models represent plausible, impossible, and nonsensical events. Their analysis finds internal patterns that track human judgments, offering evidence of basic understanding of real-world situations.",
