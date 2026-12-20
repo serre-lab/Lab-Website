@@ -206,9 +206,30 @@ button:focus-visible {
 main, header, footer { overflow-wrap: anywhere; }
 .header-content > *, .footer-content > *, .footer-logo-text, .lab-info { min-width: 0; }
 main img { max-width: 100%; }
-main p a, main li a, .markdown-container a, .research-link, .publication-link {
+.publication-link {
   text-decoration: none !important;
   font-weight: 600;
+}
+/*
+ * Inline links in prose are discreet (Thomas, 2026-12-20): body-text colour and weight,
+ * marked by a soft highlighter tint with a thin pale bottom rule (his option B), rather
+ * than bold blue. Keyboard focus keeps its visible outline.
+ */
+main p a, main li a, .markdown-container a, main .research-link {
+  text-decoration: none !important;
+  font-weight: inherit;
+  color: inherit;
+  background-color: color-mix(in srgb, var(--color-highlight) 55%, transparent);
+  /* A thin pale rule along the bottom is the non-colour cue WCAG 1.4.1 requires. */
+  border-bottom: 1px solid var(--color-border-dark);
+  border-radius: 0.15em 0.15em 0 0;
+  padding: 0 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+main p a:hover, main li a:hover, .markdown-container a:hover, main .research-link:hover {
+  color: inherit;
+  background-color: var(--color-highlight);
 }
 @media (max-width: 768px) {
   .header-content, .footer-content { padding-left: 1rem; padding-right: 1rem; }

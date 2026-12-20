@@ -88,19 +88,6 @@
     margin-top: 1.5rem;
   }
 
-  .research-link {
-    color: #1565c0;
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s ease;
-  }
-
-  .research-link:hover,
-  .research-link:focus-visible {
-    color: var(--color-primary-dark);
-    text-decoration: none;
-  }
-
   /* Accordion grant labels: override Mantine dimmed for WCAG 4.5:1 contrast */
   .research-container .mantine-Accordion-label [data-size="sm"],
   .research-container .mantine-Accordion-label .mantine-Text-root[data-size="sm"] {
