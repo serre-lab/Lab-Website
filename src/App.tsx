@@ -12,6 +12,7 @@ const Publications = lazy(() => import("./pages/Publications/Publications").then
 const People = lazy(() => import("./pages/People/People"));
 const LabLinks = lazy(() => import("./pages/LabLinks/LabLinks").then(m => ({ default: m.LabLinks })));
 const SciComm = lazy(() => import("./pages/SciComm/SciComm").then(m => ({ default: m.SciComm })));
+const Join = lazy(() => import("./pages/Join/Join").then(m => ({ default: m.Join })));
 
 import { Root } from "./components/Root";
 import { Links } from "./types";
@@ -79,6 +80,7 @@ const router = createHashRouter([
             { path: "/people", element: <Suspense fallback={null}><People /></Suspense> },
             { path: "/resources", element: <Suspense fallback={null}><Resources /></Suspense> },
             { path: "/sci-comm", element: <Suspense fallback={null}><SciComm /></Suspense> },
+            { path: "/join", element: <Suspense fallback={null}><Join /></Suspense> },
 
 
             { path: "/lab-links", element: <Suspense fallback={null}><LabLinks /></Suspense> },

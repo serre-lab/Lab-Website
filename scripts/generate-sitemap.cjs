@@ -29,6 +29,7 @@ const staticRoutes = [
   { path: '/resources', priority: '0.7', changefreq: 'monthly' },
   { path: '/lab-links', priority: '0.5', changefreq: 'monthly' },
   { path: '/sci-comm', priority: '0.7', changefreq: 'monthly' },
+  { path: '/join', priority: '0.7', changefreq: 'monthly' },
 ];
 
 // Reachable, but kept out of the sitemap.

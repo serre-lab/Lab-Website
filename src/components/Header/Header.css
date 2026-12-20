@@ -26,8 +26,10 @@ header {
   text-decoration: none;
 }
 
+/* Crest and lab mark are sized to near-equal height, and the tagline matches the cap height
+   of "BROWN" under the crest (8.4px caps at 48px; Thomas, 2026-12-20). */
 .brown-logo {
-  width: 40px;
+  width: 48px;
   height: auto;
   display: block;
 }
@@ -37,14 +39,14 @@ header {
   align-items: center;
   min-width: 0;
   color: #0f1b2d;
-  font-size: clamp(1.4rem, 4vw, 1.5rem);
+  font-size: clamp(26px, 3.6vw, 27px); /* px: sized against the Brown crest, not the root */
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
 .lab-logo img {
-  width: 64px;
+  width: 54px;
   height: auto;
   margin: 0 0.05rem 0 -0.45rem;
 }
@@ -61,7 +63,7 @@ header {
  */
 .lab-tagline {
   font-family: minion-pro, Georgia, "Times New Roman", serif;
-  font-size: 0.78rem;
+  font-size: 13px; /* px: matches the cap height of BROWN in the crest */
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.2;
@@ -70,7 +72,7 @@ header {
 .brand-divider {
   display: block;
   width: 1px;
-  height: 42px;
+  height: 50px;
   background-color: rgba(0, 0, 0, 0.12);
 }
 
@@ -118,11 +120,11 @@ header {
   }
 
   .brand-divider {
-    height: 36px;
+    height: 44px;
   }
 
   .lab-logo img {
-    width: 54px;
+    width: 50px;
   }
 
   .links {

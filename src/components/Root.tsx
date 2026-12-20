@@ -17,6 +17,7 @@ const pageTitles: Record<string, string> = {
     "/resources": "Resources",
     "/lab-links": "Lab links",
     "/sci-comm": "Media and science communication",
+    "/join": "Join the lab",
 };
 
 export function Root(props: RootProps) {

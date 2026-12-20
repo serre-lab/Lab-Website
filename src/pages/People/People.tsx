@@ -11,6 +11,7 @@ const nameCollator = new Intl.Collator("en", { sensitivity: "base" });
 const compoundSurnames: Record<string, string> = {
   "Bastien Le Lan": "Le Lan",
   "Amor Ben Tanfous": "Ben Tanfous",
+  "Abdullah Rashed Ahmed": "Rashed Ahmed",
 };
 
 function surname(fullName: string) {

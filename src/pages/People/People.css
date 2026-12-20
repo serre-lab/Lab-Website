@@ -28,7 +28,9 @@
 
   .people-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    /* Two columns, so groups of four read as 2 x 2 rather than 3 + 1 (Thomas, 2026-12-20). */
+    grid-template-columns: repeat(2, minmax(0, 220px));
+    justify-content: start;
     gap: 1.5rem;
     justify-items: center;
     width: 100%;
@@ -37,18 +39,26 @@
 
   /* Ensure cards don't stretch too wide in small grids */
   .people-grid > * {
-    max-width: 320px;
+    max-width: 220px;
     width: 100%;
   }
 
-/* Alumni list in multiple columns */
+/* Alumni list on the same two columns as the person cards above (220px cards,
+   1.5rem gap), so each alumni column starts where a card column starts; bullets
+   hang outside so the names align with the card edges (Thomas, 2026-12-20). */
 .alumni-list {
-  column-count: 3;
-  column-gap: 2rem;
-  max-width: 800px;
-  margin: 0 auto;
-  padding-left: 1.25rem;
+  column-count: 2;
+  column-gap: 1.5rem;
+  width: calc(2 * 220px + 1.5rem);
+  max-width: 100%;
+  margin: 0;
+  padding-left: 0;
   list-style: disc outside;
+}
+
+/* Names stay on one line; the longest (about 240px) runs past its column. */
+@media (min-width: 761px) {
+  .alumni-list li { white-space: nowrap; }
 }
 
 .alumni-list li {
@@ -58,14 +68,12 @@
   padding: 0;
 }
 
-/* Responsive columns */
-@media (max-width: 1024px) {
-  .alumni-list {
-    column-count: 2;
-  }
+@media (max-width: 480px) {
+  .people-grid { grid-template-columns: minmax(0, 220px); justify-content: center; }
 }
 
-@media (max-width: 600px) {
+/* One column once two would be narrower than the longest entry. */
+@media (max-width: 760px) {
   .alumni-list {
     column-count: 1;
   }

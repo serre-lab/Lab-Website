@@ -7,7 +7,7 @@ const BASE_URL = 'https://serre.lab.brown.edu';
 const pageMetadata: Record<string, { title: string; description: string }> = {
     '/': {
         title: 'Serre Lab | NeuroAI and Vision Science at Brown University',
-        description: 'Thomas Serre’s lab at Brown University studies how brains and machines see through experiments in vision science, computational neuroscience and NeuroAI.'
+        description: 'Thomas Serre’s NeuroAI lab at Brown University studies how brains and machines see, combining vision science, computational neuroscience and machine learning.'
     },
     '/lab-links': {
         title: 'Lab links | Serre Lab',
@@ -28,6 +28,10 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
     '/resources': {
         title: 'Resources | Serre Lab',
         description: 'Resources from the Serre Lab including datasets, tools, tutorials, and educational materials for computational neuroscience and NeuroAI research.'
+    },
+    '/join': {
+        title: 'Join the lab | Serre Lab',
+        description: 'How Brown students, PhD applicants and postdocs can join the Serre Lab at Brown University: preparation, requirements and the research interest form.'
     },
     '/sci-comm': {
         title: 'Media and science communication | Serre Lab',
@@ -61,7 +65,7 @@ function getPageDescription(path: string): string {
     if (path.startsWith('/resources/')) {
         return 'Resource page from the Serre Lab at Brown University, providing information and tools for computational neuroscience and NeuroAI research.';
     }
-    return 'The Serre Lab at Brown University conducts research in computational neuroscience and NeuroAI.';
+    return 'This page does not exist on the Serre Lab website. Use the menu to find research, publications and people.';
 }
 
 /**

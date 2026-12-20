@@ -3,18 +3,14 @@ import { test, expect } from '@playwright/test';
 for (const viewport of [{width: 1280, height: 900}, {width: 390, height: 844}]) {
   test.describe(`Audit interactions at ${viewport.width}px`, () => {
     test.use({viewport, reducedMotion: 'reduce'});
-    test('onboarding expands with the keyboard and a bio restores focus on close', async ({page}) => {
-      await page.goto('/#/');
+    test('join page lists every track and a bio restores focus on close', async ({page}) => {
+      await page.goto('/#/join');
       await page.keyboard.press('Tab');
       await expect(page.getByRole('link', {name: 'Skip to main content'})).toBeFocused();
-      await page.keyboard.press('Enter');
-      const button = page.locator('button[aria-controls="undergrad-requirements"]');
-      await button.focus();
-      await page.keyboard.press('Enter');
-      await expect(button).toHaveAttribute('aria-expanded', 'true');
-      await expect(page.locator('#undergrad-requirements')).toBeVisible();
-      await page.keyboard.press('Space');
-      await expect(button).toHaveAttribute('aria-expanded', 'false');
+      for (const name of ['Brown students', 'PhD applicants', 'Postdocs']) {
+        await expect(page.getByRole('heading', {level: 2, name})).toBeVisible();
+      }
+      await expect(page.getByRole('link', {name: /Research interest form/})).toHaveAttribute('href', /docs\.google\.com\/forms/);
       await page.goto('/#/people');
       const bio = page.getByRole('button', {name: 'Sixuan Chen PhD student'});
       await bio.focus();
@@ -171,7 +167,7 @@ test('homepage identifies the lab and loads resource articles only on demand', a
   await expect(page.getByRole('link', {name: 'Serre Lab home, Brown University'})).toBeVisible();
   await expect(page.getByRole('navigation', {name: 'Primary navigation'}).locator('[aria-current="page"]')).toHaveText('Home');
   await expect(page.getByRole('heading', {name: 'How do brains and machines see?'})).toBeVisible();
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Thomas Serre.*vision science.*NeuroAI/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Thomas Serre.*NeuroAI.*vision science.*machine learning/);
   expect(scripts.some(url => /MarkdownPage-|googletagmanager\.com/.test(url))).toBe(false);
   await page.getByRole('link', {name: 'Explore our research'}).click();
   await expect(page.getByRole('heading', {level: 1})).toBeFocused();

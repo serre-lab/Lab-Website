@@ -66,7 +66,6 @@ export default function Person({ fullName, title, imagePath, description }: Pers
                             radius="sm"
                             loading="lazy"
                             w="100%"
-                            h={220}
                         />
                     </Card.Section>
                 ) : (

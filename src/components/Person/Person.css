@@ -1,6 +1,6 @@
 .person-card {
     width: 100%;
-    max-width: 280px;
+    max-width: 220px; /* was 280px; smaller cards (Thomas, 2026-12-20) */
     display: flex;
     flex-direction: column;
     cursor: pointer;
@@ -13,9 +13,12 @@
     border-color: var(--color-primary);
   }
 
+  /* Same 14:11 frame as the original 280 x 220 portraits, scaled with the card,
+     so every photo keeps its original crop (Thomas, 2026-12-20). */
   .person-image {
     width: 100%;
-    height: 220px;
+    height: auto;
+    aspect-ratio: 14 / 11;
     object-fit: cover;
     border-radius: 8px 8px 0 0;
   }
@@ -73,4 +76,4 @@
     padding: 0 1rem;
   }
 
-.person-portrait-placeholder { height: 220px; display: grid; place-items: center; background: #edf2f7; color: #34495e; font-size: 3rem; font-weight: 600; }
+.person-portrait-placeholder { aspect-ratio: 14 / 11; display: grid; place-items: center; background: #edf2f7; color: #34495e; font-size: 3rem; font-weight: 600; }
