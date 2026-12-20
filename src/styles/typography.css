@@ -95,7 +95,7 @@
    these classes with higher specificity. */
 main h3,
 main .person-name:not(.person-name-modal) {
-  font-size: 1.05rem !important; /* about 19px at the 18px root */
+  font-size: 1.05rem !important; /* about 20px at the 19px root */
   font-weight: 600 !important;
   line-height: 1.35;
 }

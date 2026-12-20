@@ -34,11 +34,11 @@
  * browser default of 16px it reads smaller than other academic sites. 125% sets
  * 1rem to 20px, which matches the median x-height of comparable lab, university
  * and research sites (audit, December 1, 2026). Thomas found that too large on
- * December 20, 2026; 16px then read too small, so 112.5% (18px) is used. A percentage
+ * December 20, 2026; 16px then read too small and 18px a tad small, so 118.75% (19px) is used. A percentage
  * keeps the user's own browser text-size setting in effect. All rem sizes scale.
  */
 html {
-    font-size: 112.5%;
+    font-size: 118.75%;
 }
 
 :root {
