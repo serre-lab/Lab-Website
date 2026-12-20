@@ -275,7 +275,7 @@ export function Home() {
           <Text mt="md">
             Additional support is provided by the Carney Institute for Brain Science. The Center for Computation and Visualization runs the{" "}
             <a href="https://carney.brown.edu/carney-condo" target="_blank" rel="noopener noreferrer">Carney Condo<span className="sr-only"> (opens in new tab)</span></a>
-            {" "}(RRID:SCR_029056), a shared GPU and CPU cluster for brain science research funded by NIH S10OD036341. We gratefully acknowledge Cloud TPU hardware resources made available by Google through the TPU Research Cloud (TRC) program, and computing resources made available through the AMD University Program (AUP) AI &amp; HPC Cluster.
+            {", "}a shared GPU and CPU cluster for brain science research funded by NIH S10OD036341. We gratefully acknowledge Cloud TPU hardware resources made available by Google through the TPU Research Cloud (TRC) program, and computing resources made available through the AMD University Program (AUP) AI &amp; HPC Cluster.
           </Text>
         </div>
       </div>
