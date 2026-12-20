@@ -44,13 +44,25 @@ export function Root(props: RootProps) {
         if (previousPath.current === location.pathname) return;
         previousPath.current = location.pathname;
         const focusedElement = document.activeElement;
-        const timer = setTimeout(() => {
-            // Preserve focus if the visitor has already moved to another control.
-            if (document.activeElement !== focusedElement) return;
+        // Lazily loaded pages may render their <h1> well after the route changes, so poll for it
+        // briefly instead of checking once; fall back to <main> if no heading appears.
+        const startedAt = Date.now();
+        let timer: ReturnType<typeof setTimeout>;
+        const moveFocus = () => {
+            // Preserve focus if the visitor has already moved to another control on the new page.
+            // A removed link or <body> does not count: browsers may defer focus fix-up after the
+            // previous page unmounts, so activeElement can change without any visitor action.
+            const active = document.activeElement;
+            if (active && active !== focusedElement && active !== document.body && active.isConnected) return;
             const heading = mainRef.current?.querySelector<HTMLElement>("h1");
+            if (!heading && Date.now() - startedAt < 2000) {
+                timer = setTimeout(moveFocus, 50);
+                return;
+            }
             if (heading) heading.tabIndex = -1;
             (heading ?? mainRef.current)?.focus({ preventScroll: true });
-        }, 100);
+        };
+        timer = setTimeout(moveFocus, 100);
         return () => clearTimeout(timer);
     }, [location.pathname]);
 

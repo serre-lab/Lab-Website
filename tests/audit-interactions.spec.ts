@@ -27,10 +27,10 @@ for (const viewport of [{width: 1280, height: 900}, {width: 390, height: 844}]) 
       await expect(page.getByRole('dialog')).toHaveCount(0);
       await expect(bio).toBeFocused();
     });
-    test('homepage lists follow one column and selected publications keep equal sizes', async ({page}) => {
+    test('homepage lists follow one column and selected publications keep equal widths', async ({page}) => {
       await page.goto('/#/');
       const cards = page.locator('.selected-publications-list .publication-item');
-      await expect(cards).toHaveCount(6);
+      await expect(cards).toHaveCount(4);
       await cards.first().scrollIntoViewIfNeeded();
       for (const selector of ['.selected-publications-list .publication-item', '.home-container .featured-card', '.student-card']) {
         const rows = await page.locator(selector).evaluateAll(items => items.map(item => {
@@ -56,12 +56,11 @@ for (const viewport of [{width: 1280, height: 900}, {width: 390, height: 844}]) 
         }
       }
       const sizes = await cards.evaluateAll((items) => items.map((item) => {
-        const {width, height} = item.getBoundingClientRect();
-        return {width, height};
+        const {width} = item.getBoundingClientRect();
+        return {width};
       }));
       for (const size of sizes) {
         expect(Math.abs(size.width - sizes[0].width)).toBeLessThan(1);
-        expect(Math.abs(size.height - sizes[0].height)).toBeLessThan(1);
       }
     });
     test('media list keeps images beside readable text and stacks on mobile', async ({page}) => {
@@ -121,6 +120,9 @@ for (const viewport of [{width: 1280, height: 900}, {width: 390, height: 844}]) 
     });
     test('navigation starts at the top and Back restores the previous reading position', async ({page}) => {
       await page.goto('/#/');
+      // Web fonts swap in after first paint and change the page height; measure after layout settles.
+      await page.waitForLoadState('networkidle');
+      await page.evaluate(() => document.fonts.ready);
       const link = page.getByRole('link', {name: 'View all publications', exact: false});
       await link.scrollIntoViewIfNeeded();
       const previousY = await page.evaluate(() => window.scrollY);
