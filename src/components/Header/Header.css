@@ -33,9 +33,38 @@ header {
 }
 
 .lab-logo {
-  height: 64px;
-  width: auto;
-  display: block;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: #0f1b2d;
+  font-size: clamp(1.4rem, 4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.lab-logo img {
+  width: 64px;
+  height: auto;
+  margin: 0 0.05rem 0 -0.45rem;
+}
+
+.lab-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+/*
+ * Tagline in Minion Pro, the serif of Brown's logo, so it echoes "BROWN" under the crest
+ * (Thomas, 2026-12-20). Served by the separate Adobe Fonts project rue0oyj (index.html).
+ */
+.lab-tagline {
+  font-family: minion-pro, Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
 }
 
 .brand-divider {
@@ -43,25 +72,6 @@ header {
   width: 1px;
   height: 42px;
   background-color: rgba(0, 0, 0, 0.12);
-}
-
-.lab-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.lab-name {
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--color-text-primary);
-}
-
-.lab-tagline {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  letter-spacing: 0.3px;
 }
 
 .links {
@@ -79,11 +89,14 @@ header {
   font-weight: 500;
 }
 
+/* Lab links matches the other items in size and weight; the divider alone sets it apart. */
 .links a.internal-nav-link {
   border-inline-start: 1px solid #d1d5db;
   padding-inline-start: 1rem;
-  font-size: 0.9rem;
-  font-weight: 400;
+}
+
+.links a[aria-current="page"] {
+  font-weight: 700;
 }
 
 .links a:hover,
@@ -98,20 +111,22 @@ header {
   }
 
   .header-content {
+    padding-block: 0.65rem;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    gap: 0.55rem;
   }
 
   .brand-divider {
     height: 36px;
   }
 
-  .lab-logo {
-    height: 54px;
+  .lab-logo img {
+    width: 54px;
   }
 
   .links {
     justify-content: flex-start;
+    row-gap: 0.45rem;
   }
 }
