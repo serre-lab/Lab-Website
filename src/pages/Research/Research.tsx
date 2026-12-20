@@ -140,7 +140,7 @@ export function Research() {
         <div className="grants-section" style={{ marginTop: "3rem" }}>
           <Title order={2} className="section-title">Research funding</Title>
           <Text className="research-direction-text">
-            The Center for Computation and Visualization runs the <Ext href="https://carney.brown.edu/carney-condo">Carney Condo</Ext>, a shared GPU and CPU cluster for brain science research at Brown, funded by NIH Shared Instrumentation Grant S10OD036341. Publications that use the cluster should cite RRID:SCR_029056.
+            The Center for Computation and Visualization runs the <Ext href="https://carney.brown.edu/carney-condo">Carney Condo</Ext>, a shared GPU and CPU cluster for brain science research at Brown, funded by NIH Shared Instrumentation Grant S10OD036341. Publications that use the cluster should cite RRID:SCR_029056. Additional support is provided by the Carney Institute for Brain Science. We gratefully acknowledge Cloud TPU hardware resources made available by Google through the TPU Research Cloud (TRC) program, and computing resources made available through the AMD University Program (AUP) AI &amp; HPC Cluster.
           </Text>
           
           {/* Current grants */}

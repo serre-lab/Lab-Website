@@ -88,3 +88,14 @@
   }
 }
 
+
+/* One subheading style across the site: every h3 in page content, and the
+   person-card names, share a size and weight (Thomas, 2026-12-20: consistent and
+   a little smaller). !important because several pages set their own sizes on
+   these classes with higher specificity. */
+main h3,
+main .person-name:not(.person-name-modal) {
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35;
+}

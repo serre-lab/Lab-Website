@@ -103,37 +103,14 @@ export function Home() {
           We use those maps to train models to look for the same features.
         </Text>
         <Text>
+          For an overview, watch Thomas’s CVPR 2026 keynote,{" "}
+          <a href="https://www.youtube.com/watch?v=tjn2MW0d8K8&t=7185s" target="_blank" rel="noopener noreferrer">Scaling laws vs. neural laws: Toward more natural artificial vision<span className="sr-only"> (YouTube, opens in new tab)</span></a>.
+        </Text>
+        <Text>
           Students and postdocs who want to work with us should start with the <Link to="/join">join the lab</Link> page and its research interest form, not an email: we cannot answer individual enquiries.
         </Text>
         <p><Link to="/research">Explore our research</Link> · <Link to="/publications">Read our papers</Link> · <Link to="/people">Meet the lab</Link> · <Link to="/join">Join the lab</Link></p>
       </div>
-
-      <section className="recent-highlights-section" aria-labelledby="featured-talk-heading">
-        <Title order={2} id="featured-talk-heading" className="section-title">Featured talk</Title>
-        <div className="featured-talk">
-          <div className="featured-talk-meta">
-            <Text className="featured-talk-event">CVPR 2026 keynote</Text>
-            <Text className="featured-talk-speaker">Thomas Serre · June 2026</Text>
-          </div>
-          <div className="featured-talk-body">
-            <Title order={3} className="featured-talk-title">
-              Scaling laws vs. neural laws: Toward more natural artificial vision
-            </Title>
-            <Text className="featured-talk-text">
-              How vision models differ from human vision, and what learning and recurrent processing in the brain can teach us about building better models.
-            </Text>
-            <a
-              href="https://www.youtube.com/watch?v=tjn2MW0d8K8&t=7185s"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="featured-talk-watch"
-            >
-              Watch the keynote <span aria-hidden="true">↗</span>
-              <span className="sr-only"> on YouTube (opens in new tab)</span>
-            </a>
-          </div>
-        </div>
-      </section>
 
       {/* Selected Publications Section */}
       <div
@@ -176,12 +153,7 @@ export function Home() {
         </div>
         <div>
           <Text>
-            Our work is currently supported by ONR (N00014-24-1-2026 and REPRISM MURI N00014-24-1-2603), NSF (IIS-2402875), NIH/NIMH (R01 MH140004, R01 MH143695, and T32 MH126388), DOE (DE-SC0023191), the NSF AI Research Institute on Interaction for AI Assistants (ARIA), supported by the U.S. National Science Foundation (NSF) under Cooperative Agreement 2433429, and the Artificial and Natural Intelligence Toulouse Institute (ANITI), funded by the France 2030 program (ANR-23-IACL-0002).
-            </Text>
-          <Text mt="md">
-            Additional support is provided by the Carney Institute for Brain Science. The Center for Computation and Visualization runs the{" "}
-            <a href="https://carney.brown.edu/carney-condo" target="_blank" rel="noopener noreferrer">Carney Condo<span className="sr-only"> (opens in new tab)</span></a>
-            {", "}a shared GPU and CPU cluster for brain science research funded by NIH S10OD036341. We gratefully acknowledge Cloud TPU hardware resources made available by Google through the TPU Research Cloud (TRC) program, and computing resources made available through the AMD University Program (AUP) AI &amp; HPC Cluster.
+            Our work is supported by ONR, NSF, NIH, DOE, the NSF ARIA Institute and ANITI, with computing from the Carney Condo, Google’s TPU Research Cloud and the AMD University Program. Grant details are on the <Link to="/research">Research page</Link>.
           </Text>
         </div>
       </div>
