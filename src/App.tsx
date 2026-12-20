@@ -21,7 +21,7 @@ import { loadMarkdownFiles } from "./utils/loadMarkdownFiles";
 
 const theme = createTheme({
     // Futura PT is served by the Adobe Typekit kit linked in index.html (weights 400 and 700).
-    fontFamily: 'futura-pt, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+    fontFamily: 'futura-pt, "futura-pt-fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
     components: {
         // Text: {
         //     defaultProps: {
