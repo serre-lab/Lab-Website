@@ -13,7 +13,6 @@ export default defineConfig({
                 manualChunks: {
                     vendor: ["react", "react-dom", "react-router-dom"],
                     mantine: ["@mantine/core"],
-                    motion: ["motion", "motion/react"],
                 },
             },
         },

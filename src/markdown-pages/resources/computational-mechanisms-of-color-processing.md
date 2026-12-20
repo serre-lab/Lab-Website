@@ -107,7 +107,7 @@ Sample code is available on the lab [GitHub](https://github.com/serre-lab/color_
 
 ## Relevant publication
 
-[ECCV’12] Zhang, J., Barhomi, Y., Serre, T. A new biologically inspired color image descriptor. In: Proceedings of the IEEE Conference on European Conference on Computer Vision (ECCV), Florence, Italy, 2012. [Color image descriptor paper (PDF)](/papers/proof-eccv2012-color.pdf) · [ECCV 2012 color-processing poster (PDF)](/papers/eccv_poster_color_v2.pdf)
+Zhang, J., Barhomi, Y., and Serre, T. (2012). [A new biologically inspired color image descriptor](https://link.springer.com/chapter/10.1007/978-3-642-33715-4_23). European Conference on Computer Vision.
 
 ## Additional references
 

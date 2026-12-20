@@ -19,7 +19,7 @@
   font-size: 1.05rem;
   letter-spacing: 0.4px;
   line-height: 1.35 !important;
-  white-space: nowrap;
+  white-space: normal;
   /* Hanging indent: on narrow screens a wrapped line stays visibly part of its affiliation. */
   padding-left: 0.8em;
   text-indent: -0.8em;
@@ -824,12 +824,6 @@
   margin-bottom: 0;
 }
 
-@media (max-width: 768px) {
-  .home-container .home-hero-line {
-    white-space: normal;
-  }
-}
-
 .home-content > div > .section-title {
   margin-top: 0.25rem;
   margin-bottom: 0.5rem;
@@ -887,3 +881,10 @@
 
 /* Labels beside details are a step below full-width entry titles, and hyphenate long words. */
 .home-container .featured-content .featured-project-title { font-size: 1.1rem; hyphens: auto; }
+
+.lab-introduction p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.lab-introduction p + p { margin-top: 0.65rem; }

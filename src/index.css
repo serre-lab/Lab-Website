@@ -158,7 +158,9 @@ button:focus-visible {
 }
 .sr-only:focus,
 .sr-only-focusable:focus {
-  position: static;
+  position: fixed;
+  inset: 0.4rem auto auto 0.4rem;
+  max-width: calc(100vw - 0.8rem);
   width: auto;
   height: auto;
   padding: 0.5em 1em;
@@ -204,7 +206,7 @@ button:focus-visible {
 
 /* Reflow, text resizing, and visible links apply to legacy and current content. */
 main, header, footer { overflow-wrap: anywhere; }
-.header-content > *, .footer-content > *, .footer-logo-text, .lab-info { min-width: 0; }
+.header-content > *, .footer-content > *, .footer-logo-text { min-width: 0; }
 main img { max-width: 100%; }
 .publication-link {
   text-decoration: none !important;

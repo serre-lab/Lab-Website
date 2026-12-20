@@ -6,8 +6,8 @@ const BASE_URL = 'https://serre.lab.brown.edu';
 // Page metadata mapping
 const pageMetadata: Record<string, { title: string; description: string }> = {
     '/': {
-        title: 'Serre Lab | Brown University',
-        description: 'The Serre Lab at Brown University conducts research in computational neuroscience and NeuroAI, focusing on visual recognition, deep learning, attention, and brain mechanisms underlying object recognition using behavioral, imaging, and physiological techniques.'
+        title: 'Serre Lab | NeuroAI and Vision Science at Brown University',
+        description: 'Thomas Serre’s lab at Brown University studies how brains and machines see through experiments in vision science, computational neuroscience and NeuroAI.'
     },
     '/lab-links': {
         title: 'Lab links | Serre Lab',
@@ -47,7 +47,7 @@ function getPageTitle(path: string): string {
         const pageName = path.replace('/resources/', '').replace(/-/g, ' ');
         return `${pageName.charAt(0).toUpperCase() + pageName.slice(1)} | Serre Lab Resources`;
     }
-    return 'Serre Lab | Brown University';
+    return 'Page not found | Serre Lab';
 }
 
 /**

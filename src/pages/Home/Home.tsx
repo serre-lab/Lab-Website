@@ -95,6 +95,18 @@ export function Home() {
         backgroundImage="/metcalf.webp"
       />
 
+      <div className="home-content lab-introduction">
+        <Title order={2} className="section-title">How do brains and machines see?</Title>
+        <Text>
+          When a person and a neural network both recognize a bird, do they use the same clues?
+          Led by <a href="https://thomas-serre.com/">Thomas Serre</a> at Brown University, we
+          combine vision science, computational neuroscience and NeuroAI to find out.
+          In ClickMe, people mark the parts of an image that help them identify an object.
+          We use those maps to train models to look for the same features.
+        </Text>
+        <p><Link to="/research">Explore our research</Link> · <Link to="/publications">Read our papers</Link> · <Link to="/people">Meet the lab</Link></p>
+      </div>
+
       <section className="recent-highlights-section" aria-labelledby="featured-talk-heading">
         <Title order={2} id="featured-talk-heading" className="section-title">Featured talk</Title>
         <div className="featured-talk">

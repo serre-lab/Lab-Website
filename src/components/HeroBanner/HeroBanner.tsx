@@ -1,6 +1,5 @@
 import type { ReactNode, CSSProperties } from "react";
 import { Title, Text } from "@mantine/core";
-import { motion } from "motion/react";
 import { FaTwitter, FaGithub, FaBluesky } from "react-icons/fa6";
 import { SiZotero } from "react-icons/si";
 import "./HeroBanner.css";
@@ -14,25 +13,12 @@ interface HeroBannerProps {
   blur?: boolean;
 }
 
-const fadeZoom = {
-  hidden: { opacity: 0, y: 30, scale: 0.97 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
-
 export function HeroBanner({ title, subtitle, showSocialIcons = true, height, backgroundImage, blur = false }: HeroBannerProps) {
   const bannerBackground = backgroundImage || "/metcalf.webp";
 
   return (
-    <motion.div
+    <div
       className={`hero-banner-wrapper ${blur ? 'hero-banner-blur' : ''}`}
-      variants={fadeZoom}
-      initial="hidden"
-      animate="visible"
       style={{ 
         height: height || undefined,
         backgroundImage: blur ? 'none' : `url(${bannerBackground})`,
@@ -101,6 +87,6 @@ export function HeroBanner({ title, subtitle, showSocialIcons = true, height, ba
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

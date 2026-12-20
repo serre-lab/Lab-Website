@@ -1,8 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense } from "react";
 import "@mantine/core/styles.css";
 import { createTheme, MantineProvider } from "@mantine/core";
 import { createHashRouter, RouterProvider } from "react-router-dom";
-import { MotionConfig } from "motion/react";
+
 
 import { Home } from "./pages/Home/Home";
 const Research = lazy(() => import("./pages/Research/Research").then(m => ({ default: m.Research })));
@@ -16,7 +16,7 @@ const SciComm = lazy(() => import("./pages/SciComm/SciComm").then(m => ({ defaul
 import { Root } from "./components/Root";
 import { Links } from "./types";
 
-import MarkdownPage from "./components/MarkdownPage/MarkdownPage";
+const MarkdownPage = lazy(() => import("./components/MarkdownPage/MarkdownPage"));
 import { loadMarkdownFiles } from "./utils/loadMarkdownFiles";
 
 const theme = createTheme({
@@ -57,71 +57,47 @@ const staticLinks: Links = {
     ],
 };
 
-// const toTitleCase = (str: string): string => {
-//     return str
-//         .replace(/-/g, " ")
-//         .replace(/\b\w/g, (char) => char.toUpperCase());
-// };
+const routes = loadMarkdownFiles().map(({ path, load }) => ({
+    path,
+    lazy: async () => {
+        const [content, { default: Article }] = await Promise.all([
+            load(), import("./components/MarkdownPage/MarkdownPage"),
+        ]);
+        return { element: <Article content={content} /> };
+    },
+}));
 
-const App = () => {
-    const [routes, setRoutes] = useState<{ path: string; content: string }[]>(
-        []
-    );
-    const [links] = useState<Links>(staticLinks);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const fetchRoutes = async () => {
-            const markdownRoutes = await loadMarkdownFiles();
-
-            setRoutes(markdownRoutes);
-
-            setLoading(false);
-        };
-
-        fetchRoutes();
-    }, []);
-
-    if (loading) {
-        return <div>Loading...</div>;
-    }
-
-    const router = createHashRouter([
-        {
-            path: "/",
-            element: <Root links={links} />,
-            children: [
-                // Static Routes (lazy-loaded)
-                { path: "/", element: <Home /> },
-                { path: "/research", element: <Suspense fallback={null}><Research /></Suspense> },
-                { path: "/publications", element: <Suspense fallback={null}><Publications /></Suspense> },
-                { path: "/people", element: <Suspense fallback={null}><People /></Suspense> },
-                { path: "/resources", element: <Suspense fallback={null}><Resources /></Suspense> },
-                { path: "/sci-comm", element: <Suspense fallback={null}><SciComm /></Suspense> },
+const router = createHashRouter([
+    {
+        path: "/",
+        element: <Root links={staticLinks} />,
+        children: [
+            // Static Routes (lazy-loaded)
+            { path: "/", element: <Home /> },
+            { path: "/research", element: <Suspense fallback={null}><Research /></Suspense> },
+            { path: "/publications", element: <Suspense fallback={null}><Publications /></Suspense> },
+            { path: "/people", element: <Suspense fallback={null}><People /></Suspense> },
+            { path: "/resources", element: <Suspense fallback={null}><Resources /></Suspense> },
+            { path: "/sci-comm", element: <Suspense fallback={null}><SciComm /></Suspense> },
 
 
-                { path: "/lab-links", element: <Suspense fallback={null}><LabLinks /></Suspense> },
+            { path: "/lab-links", element: <Suspense fallback={null}><LabLinks /></Suspense> },
 
-                // Dynamic Markdown Routes
-                ...routes.map(({ path, content }) => ({
-                    path,
-                    element: <MarkdownPage content={content} />,
-                })),
+            // Dynamic Markdown Routes
+            ...routes,
 
-                // Catch-all for unknown hash routes
-                { path: "*", element: <MarkdownPage content={"# Page not found\n\nThe page you requested does not exist. Return to the [home page](/) or browse our [resources](/resources)."} /> },
-            ],
-        },
-    ]);
+            // Catch-all for unknown hash routes
+            { path: "*", element: <Suspense fallback={null}><MarkdownPage content={"# Page not found\n\nThe page you requested does not exist. Return to the [home page](/) or browse our [resources](/resources)."} /></Suspense> },
+        ],
+    },
+]);
 
+function App() {
     return (
         <MantineProvider theme={theme}>
-            {/* Respect the OS "reduce motion" setting for all animations */}
-            <MotionConfig reducedMotion="user">
-                <RouterProvider router={router} />
-            </MotionConfig>
+            <RouterProvider router={router} />
         </MantineProvider>
     );
-};
+}
 
 export default App;

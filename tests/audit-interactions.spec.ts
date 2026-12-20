@@ -161,3 +161,30 @@ for (const viewport of [{width: 1280, height: 900}, {width: 390, height: 844}]) 
     });
   });
 }
+
+test('homepage identifies the lab and loads resource articles only on demand', async ({ page }) => {
+  const scripts: string[] = [];
+  page.on('request', request => {
+    if (request.resourceType() === 'script') scripts.push(request.url());
+  });
+  await page.goto('/');
+  await expect(page.getByRole('link', {name: 'Serre Lab home, Brown University'})).toBeVisible();
+  await expect(page.getByRole('navigation', {name: 'Primary navigation'}).locator('[aria-current="page"]')).toHaveText('Home');
+  await expect(page.getByRole('heading', {name: 'How do brains and machines see?'})).toBeVisible();
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Thomas Serre.*vision science.*NeuroAI/);
+  expect(scripts.some(url => /MarkdownPage-|googletagmanager\.com/.test(url))).toBe(false);
+  await page.getByRole('link', {name: 'Explore our research'}).click();
+  await expect(page.getByRole('heading', {level: 1})).toBeFocused();
+  await expect(page.getByRole('navigation', {name: 'Primary navigation'}).locator('[aria-current="page"]')).toHaveText('Research');
+});
+
+test('the first Tab exposes the skip link completely and Enter bypasses navigation', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('heading', {level: 1}).waitFor();
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', {name: 'Skip to main content'});
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport({ratio: 1});
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+});

@@ -92,7 +92,7 @@
   letter-spacing: 0.28rem;
   text-transform: uppercase;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.78);
+  color: #fff;
 }
 
 .hero-banner-social-icons {
@@ -108,7 +108,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: rgba(255, 255, 255, 0.9);
+  color: #fff;
   background: rgba(255, 255, 255, 0.18);
   transition: all 0.25s ease;
   box-shadow: 0 4px 12px rgba(10, 30, 34, 0.28);

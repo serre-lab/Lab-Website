@@ -38,3 +38,4 @@ link-update-report.json
 /blob-report/
 /playwright/.cache/
 .next
+/handoffs/
