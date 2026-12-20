@@ -212,24 +212,23 @@ main img { max-width: 100%; }
 }
 /*
  * Inline links in prose are discreet (Thomas, 2026-12-20): body-text colour and weight,
- * marked by a soft highlighter tint with a thin pale bottom rule (his option B), rather
- * than bold blue. Keyboard focus keeps its visible outline.
+ * marked only by a faint, thin underline (he declined bold blue and a highlight tint).
+ * The underline is the non-colour cue WCAG 1.4.1 requires. Keyboard focus keeps its outline.
+ * The longhands are !important because the base `a` rule sets the text-decoration shorthand
+ * with !important, which would otherwise reset colour and thickness.
  */
 main p a, main li a, .markdown-container a, main .research-link {
-  text-decoration: none !important;
   font-weight: inherit;
   color: inherit;
-  background-color: color-mix(in srgb, var(--color-highlight) 55%, transparent);
-  /* A thin pale rule along the bottom is the non-colour cue WCAG 1.4.1 requires. */
-  border-bottom: 1px solid var(--color-border-dark);
-  border-radius: 0.15em 0.15em 0 0;
-  padding: 0 0.1em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  text-decoration-line: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent) !important;
+  text-underline-offset: 0.2em !important;
+  text-decoration-skip-ink: auto !important;
 }
 main p a:hover, main li a:hover, .markdown-container a:hover, main .research-link:hover {
   color: inherit;
-  background-color: var(--color-highlight);
+  text-decoration-color: color-mix(in srgb, currentColor 70%, transparent) !important;
 }
 @media (max-width: 768px) {
   .header-content, .footer-content { padding-left: 1rem; padding-right: 1rem; }
