@@ -93,6 +93,14 @@ The app uses hash routing (`createHashRouter` in `src/App.tsx`). In-app pages li
 - **Links:** a usable `url` on the publication record is the public link. `src/data/officialPublicationUrls.js` is only a fallback when that URL is missing, blank, a PDF, or a `/papers/` path.
 - **Home highlights:** `src/pages/Home/Home.tsx` cards are manual; update journal/year labels when featuring a paper.
 
+## Media page data (Thomas, December 24, 2026)
+
+- **Never edit `src/data/scicomm.json` by hand**, by any route: not with an editor, a Python or `jq` one-liner, `sed`, or a copy. It is generated. Between March and December 2026 agents edited it directly eight times, the central file fell behind, and the next sync would have deleted those edits.
+- **Edit only:** `~/Work/personal/cv/data/media_central.json`. Website fields: `website_title`, `website_display_title` (the short lab headline, shown as `displayTitle`), `website_url`, `website_description` (the blurb), `website_image`, `is_on_website`, `order_website` (position on the page, 0 = top). CV fields: `cv_title`, `source`, `year`, `is_on_cv`.
+- **Then run:** `python3 ~/Work/personal/cv/scripts/sync_media_from_central.py`. It writes `scicomm.json`, the CV's `data/media_coverage.json`, and the fingerprint `src/data/scicomm.sync.sha256`. It refuses to overwrite a hand-edited `scicomm.json` and lists what would be lost; carry those changes into the central file and rerun (never reach for `--force` to get past it).
+- **Images** go in `public/images/scicomm/` (many news sites block hotlinking); set `website_image` to the `/images/scicomm/...` path in the central file.
+- **Guard:** `.git/hooks/pre-commit` blocks a commit of a `scicomm.json` that does not match its fingerprint. Hooks are not versioned: on a new machine, recreate it (the check is `sync_media_from_central.py --check`).
+
 ## Video previews (Thomas, December 18, 2026)
 
 The site links to talks and embeds no players. If a talk video or YouTube preview is embedded again, keep it compact (at most 24rem wide, matching the personal site) and keep its aspect ratio (`aspect-ratio: 16 / 9` with `height: auto`), never a fixed height.

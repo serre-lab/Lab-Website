@@ -1,5 +1,12 @@
 [
   {
+    "title": "Des chercheurs publient la carte d’un cerveau la plus précise à ce jour, avec des millions de connexions neuronales reconstituées",
+    "link": "https://www.liberation.fr/sciences/biologie/des-chercheurs-publient-la-carte-dun-cerveau-la-plus-precise-a-ce-jour-avec-des-millions-de-connexions-neuronales-reconstituees-20261223_FF5TVEBE5FD73KJF256EOYXN4A/",
+    "blurb": "Libération on two Nature papers that map the shape and long-range projections of neurons across a whole mouse brain. Thomas Serre discusses what such maps mean for theoretical neuroscience and for AI, including how neuroscience-constrained networks could learn from less data.",
+    "image": "/images/scicomm/liberation-brain-map.jpg",
+    "displayTitle": "The most detailed map of a brain yet"
+  },
+  {
     "title": "Carney summer workshop sparks conversations about making AI more trustworthy",
     "link": "https://carney.brown.edu/news/2026-11-10/carney-summer-ai-workshop",
     "blurb": "Sixuan Chen, Peisen Zhou and Alekh Ashok organized a weeklong Carney–ARIA workshop on evaluating AI. Graduate students from across the ARIA network tested whether language models correct users' false beliefs and how vision-language models respond to visual illusions.",
